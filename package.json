@@ -1,0 +1,102 @@
+{
+    "name": "related-file-cycler",
+    "displayName": "Related File Cycler",
+    "description": "Cycle between related files with matching roots and different suffixes.",
+    "version": "0.0.1",
+    "publisher": "localdev",
+    "engines": {
+        "vscode": "^1.90.0"
+    },
+    "categories": [
+        "Other"
+    ],
+    "main": "./out/extension.js",
+    "contributes": {
+        "commands": [
+            {
+                "command": "relatedFileCycler.cycleForward",
+                "title": "Cycle Related File Forward"
+            },
+            {
+                "command": "relatedFileCycler.cycleBackward",
+                "title": "Cycle Related File Backward"
+            }
+        ],
+        "keybindings": [
+            {
+                "command": "relatedFileCycler.cycleForward",
+                "key": "ctrl+alt+a",
+                "mac": "cmd+alt+a",
+                "when": "editorTextFocus"
+            },
+            {
+                "command": "relatedFileCycler.cycleBackward",
+                "key": "ctrl+shift+alt+a",
+                "mac": "cmd+shift+alt+a",
+                "when": "editorTextFocus"
+            }
+        ],
+        "configuration": {
+            "title": "Related File Cycler",
+            "properties": {
+                "relatedFileCycler.preset": {
+                    "type": "string",
+                    "description": "Preset defaults for common frameworks. Choose 'custom' to use only the arrays below.",
+                    "enum": [
+                        "angular",
+                        "react",
+                        "vue",
+                        "svelte",
+                        "nestjs",
+                        "generic",
+                        "custom"
+                    ],
+                    "enumDescriptions": [
+                        "Angular component/service/module naming conventions.",
+                        "React/Next-style component, story, and test conventions.",
+                        "Vue single-file component and composable conventions.",
+                        "Svelte component and store naming conventions.",
+                        "NestJS controller/service/module conventions.",
+                        "Framework-agnostic defaults.",
+                        "No preset defaults; rely on your custom arrays below."
+                    ],
+                    "default": "generic"
+                },
+                "relatedFileCycler.preferredOrder": {
+                    "type": "array",
+                    "description": "Optional override for suffix priority. Leave empty to use the selected preset.",
+                    "default": [],
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "relatedFileCycler.singleExtensionSuffixes": {
+                    "type": "array",
+                    "description": "Optional override for single-extension suffix extraction. Leave empty to use the selected preset.",
+                    "default": [],
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "relatedFileCycler.rootAnchors": {
+                    "type": "array",
+                    "description": "Optional override for root anchors. Leave empty to use the selected preset.",
+                    "default": [],
+                    "items": {
+                        "type": "string"
+                    }
+                }
+            }
+        }
+    },
+    "scripts": {
+        "compile": "tsc -p ./",
+        "watch": "tsc -watch -p ./",
+        "test": "npm run compile && node --test test/**/*.test.js"
+    },
+    "devDependencies": {
+        "@types/vscode": "^1.90.0",
+        "@types/node": "^20.14.10",
+        "typescript": "^5.5.4"
+    }
+}
