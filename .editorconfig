@@ -1,0 +1,41 @@
+# Editor configuration, see http://editorconfig.org
+root = true
+
+[*]
+charset = utf-8
+indent_style = space
+indent_size = 4
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.md]
+max_line_length = off
+trim_trailing_whitespace = false
+
+# NOTE: Requires **VS2019 16.3** or later
+
+[*.{cs,csx}]
+# Non-configurable behaviors
+charset = utf-8
+insert_final_newline = true
+trim_trailing_whitespace = true
+dotnet_sort_system_directives_first = true
+dotnet_separate_import_directive_groups = false
+
+# Configurable behaviors
+# end_of_line = lf - there is no 'auto' with an .editorconfig
+indent_style = space
+indent_size = 4
+max_line_length = 150
+
+# New Rule Set
+# Description:
+
+# Code files
+[*.{cs,vb}]
+dotnet_diagnostic.CA1801.severity = error
+dotnet_diagnostic.CA1804.severity = error
+dotnet_diagnostic.CA1811.severity = error
+dotnet_diagnostic.CA1812.severity = error
+dotnet_diagnostic.CA1823.severity = error
+dotnet_diagnostic.CA1814.severity = error
